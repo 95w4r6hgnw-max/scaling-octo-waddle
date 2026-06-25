@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>趋势获利法 - 全市场科技股分析报告</title>
+<style>
+:root {
+  --bg: #0a0e17;
+  --card: #1a1f2e;
+  --border: #2d3548;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --red: #ef4444;
+  --green: #22c55e;
+  --blue: #3b82f6;
+  --orange: #f59e0b;
+  --purple: #8b5cf6;
+  --gold: #fbbf24;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+.header {
+  text-align: center;
+  padding: 40px 0 30px;
+  border-bottom: 2px solid var(--blue);
+  margin-bottom: 30px;
+}
+.header h1 { font-size: 2em; color: var(--blue); margin-bottom: 8px; }
+.header .sub { color: var(--muted); font-size: 0.95em; }
+.header .time { color: var(--muted); font-size: 0.85em; margin-top: 6px; }
+
+.summary-box {
+  background: linear-gradient(135deg, rgba(59,130,246,0.08), rgba(139,92,246,0.08));
+  border: 1px solid var(--blue);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 24px;
+}
+.summary-box h3 { color: var(--blue); margin-bottom: 10px; }
+.summary-box p { color: var(--text); font-size: 0.95em; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-bottom: 20px;
+}
+.card.primary { border-color: var(--blue); box-shadow: 0 0 24px rgba(59,130,246,0.12); }
+.card.secondary { border-color: var(--purple); box-shadow: 0 0 24px rgba(139,92,246,0.12); }
+.card-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+}
+.card-title { font-size: 1.2em; font-weight: 700; }
+.card-title.blue { color: var(--blue); }
+.card-title.purple { color: var(--purple); }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 12px; }
+
+.metric {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  text-align: center;
+}
+.metric .label { font-size: 0.8em; color: var(--muted); }
+.metric .value { font-size: 1.5em; font-weight: 700; margin: 6px 0; }
+.metric .hint { font-size: 0.75em; color: var(--muted); }
+
+.tag {
+  display: inline-block; padding: 2px 10px; border-radius: 4px;
+  font-size: 0.8em; font-weight: 600;
+}
+.tag-green { background: rgba(34,197,94,0.15); color: var(--green); }
+.tag-blue { background: rgba(59,130,246,0.15); color: var(--blue); }
+.tag-orange { background: rgba(245,158,11,0.15); color: var(--orange); }
+.tag-purple { background: rgba(139,92,246,0.15); color: var(--purple); }
+.tag-red { background: rgba(239,68,68,0.15); color: var(--red); }
+.tag-gold { background: rgba(251,191,36,0.15); color: var(--gold); }
+
+.stock-hero {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+}
+.stock-hero .left { padding-right: 20px; border-right: 1px solid var(--border); }
+.stock-hero h2 { font-size: 1.6em; margin-bottom: 4px; }
+.stock-hero .code { color: var(--muted); font-size: 0.9em; }
+
+table { width: 100%; border-collapse: collapse; font-size: 0.88em; }
+th { background: rgba(255,255,255,0.05); color: var(--muted); padding: 10px 12px; text-align: left; font-weight: 600; border-bottom: 2px solid var(--border); white-space: nowrap; }
+td { padding: 9px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+tr:hover { background: rgba(255,255,255,0.03); }
+tr.rank-high { background: rgba(59,130,246,0.06); }
+
+.checklist { list-style: none; }
+.checklist li { padding: 5px 0; font-size: 0.9em; }
+.checklist .ok { color: var(--green); }
+.checklist .no { color: var(--red); }
+
+.signal-detail {
+  background: rgba(255,255,255,0.03);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-top: 12px;
+  font-size: 0.9em;
+}
+
+.conclusion-box {
+  background: linear-gradient(135deg, rgba(34,197,94,0.06), rgba(59,130,246,0.06));
+  border: 1px solid var(--green);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin-top: 20px;
+}
+
+.disclaimer {
+  background: rgba(239,68,68,0.08);
+  border: 1px solid var(--red);
+  border-radius: 8px;
+  padding: 16px;
+  margin-top: 24px;
+  text-align: center;
+  color: #fca5a5;
+  font-size: 0.85em;
+}
+
+@media (max-width: 768px) {
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .stock-hero { grid-template-columns: 1fr; }
+  .stock-hero .left { border-right: none; padding-right: 0; border-bottom: 1px solid var(--border); padding-bottom: 16px; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>趋势获利法 · 全市场科技股分析报告</h1>
+  <div class="sub">基于 Tushare Pro 真实行情数据 + 趋势获利法量化模型</div>
+  <div class="time">分析时间：2026年6月25日 | 扫描范围：全A股 5,529只 → 科技股 1,757只 → 初筛 112只 → 完整评分</div>
+</div>
+
+<!-- 扫描概况 -->
+<div class="summary-box">
+  <h3>📊 扫描方法论</h3>
+  <p>
+    从全市场 <strong style="color:var(--blue)">5,529只</strong> A股中，按行业关键词（半导体/元器件/芯片/通信设备/计算机/软件服务/IT设备等）筛选出 
+    <strong style="color:var(--blue)">1,757只</strong> 科技股 → 通过基本面过滤（市值200-5000亿、PE合理区间等）得到 
+    <strong style="color:var(--blue)">112只</strong> 候选标的 → 对每只标的获取K线数据并用趋势引擎完整打分 → 
+    综合 <strong style="color:var(--green)">趋势强度(30%) + 综合价值(25%) + 入场确定性(20%) - 离场风险(15%) + 低回撤加分(10%)</strong> 得出最终排名。
+  </p>
+</div>
+
+<!-- ==================== 推荐一：确定性最强 ==================== -->
+<div class="card primary">
+  <div class="card-header">
+    <span class="card-title blue">🏆 推荐一：确定性最强，明日逢低买入 — TCL科技(000100)</span>
+    <span class="tag tag-gold">确定性 64.9分 · 全市场第1名</span>
+  </div>
+
+  <div class="stock-hero">
+    <div class="left">
+      <h2>TCL科技 <span class="code">000100</span></h2>
+      <div style="margin:12px 0">
+        <span class="tag tag-blue">元器件</span>
+        <span class="tag tag-green">B级综合价值</span>
+        <span class="tag tag-orange">强势趋势</span>
+      </div>
+
+      <div class="grid-2" style="margin-top:16px">
+        <div class="metric">
+          <div class="label">确定性评分</div>
+          <div class="value" style="color:var(--gold)">64.9</div>
+          <div class="hint">全市场第1名</div>
+        </div>
+        <div class="metric">
+          <div class="label">入场信号</div>
+          <div class="value" style="color:var(--green)">70分</div>
+          <div class="hint">明确入场信号</div>
+        </div>
+        <div class="metric">
+          <div class="label">趋势强度</div>
+          <div class="value" style="color:var(--blue)">83.5分</div>
+          <div class="hint">强势趋势</div>
+        </div>
+        <div class="metric">
+          <div class="label">离场风险</div>
+          <div class="value" style="color:var(--green)">22.7%</div>
+          <div class="hint">极低风险</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="grid-3" style="margin-bottom:16px">
+        <div class="metric">
+          <div class="label">市值</div>
+          <div class="value" style="font-size:1.2em">1,110.8亿</div>
+        </div>
+        <div class="metric">
+          <div class="label">PE</div>
+          <div class="value" style="font-size:1.2em;color:var(--green)">21.9</div>
+          <div class="hint">估值合理偏低</div>
+        </div>
+        <div class="metric">
+          <div class="label">净利润增速</div>
+          <div class="value" style="font-size:1.2em;color:var(--green)">188.8%</div>
+        </div>
+      </div>
+      <div class="grid-3" style="margin-bottom:16px">
+        <div class="metric">
+          <div class="label">ROE</div>
+          <div class="value" style="font-size:1.1em">7.9%</div>
+        </div>
+        <div class="metric">
+          <div class="label">毛利率</div>
+          <div class="value" style="font-size:1.1em">13.2%</div>
+        </div>
+        <div class="metric">
+          <div class="label">负债率</div>
+          <div class="value" style="font-size:1.1em">64.2%</div>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="metric">
+          <div class="label">综合价值</div>
+          <div class="value" style="font-size:1.1em;color:var(--blue)">77.0分</div>
+        </div>
+        <div class="metric">
+          <div class="label">近20日回撤</div>
+          <div class="value" style="font-size:1.1em;color:var(--green)">0.0%</div>
+        </div>
+        <div class="metric">
+          <div class="label">当前价格</div>
+          <div class="value" style="font-size:1.1em">5.34</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="signal-detail">
+    <strong style="color:var(--green)">📡 入场信号明细：</strong>右侧V型底部确认 + 量价齐升 + 单日涨幅10.1%启动信号<br>
+    <strong style="color:var(--blue)">💡 入选理由：</strong>
+    确定性评分64.9分全市场第一；PE仅21.9在科技股中估值极低安全边际充足；B级综合价值全场最高之一；净利润增速188.8%爆发力强；面板/显示行业龙头千亿市值流动性极好；离场风险仅22.7%安全系数极高。
+  </div>
+</div>
+
+<!-- ==================== 推荐二：V型启动形态 ==================== -->
+<div class="card secondary">
+  <div class="card-header">
+    <span class="card-title purple">🔍 推荐二：V型启动形态最标准，观察半个月 — 德明利(001309)</span>
+    <span class="tag tag-gold">确定性 63.9分 · 全市场第2名</span>
+  </div>
+
+  <div class="stock-hero">
+    <div class="left">
+      <h2>德明利 <span class="code">001309</span></h2>
+      <div style="margin:12px 0">
+        <span class="tag tag-blue">半导体</span>
+        <span class="tag tag-green">C级综合价值</span>
+        <span class="tag tag-orange">强势趋势</span>
+        <span class="tag tag-purple">存储赛道</span>
+      </div>
+
+      <div class="grid-2" style="margin-top:16px">
+        <div class="metric">
+          <div class="label">确定性评分</div>
+          <div class="value" style="color:var(--gold)">63.9</div>
+          <div class="hint">全市场第2名</div>
+        </div>
+        <div class="metric">
+          <div class="label">入场信号</div>
+          <div class="value" style="color:var(--green)">90分</div>
+          <div class="hint">全场最高！</div>
+        </div>
+        <div class="metric">
+          <div class="label">趋势强度</div>
+          <div class="value" style="color:var(--blue)">79.5分</div>
+          <div class="hint">强势趋势</div>
+        </div>
+        <div class="metric">
+          <div class="label">离场风险</div>
+          <div class="value" style="color:var(--green)">21.8%</div>
+          <div class="hint">全场最低</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="grid-3" style="margin-bottom:16px">
+        <div class="metric">
+          <div class="label">市值</div>
+          <div class="value" style="font-size:1.2em">2,021.2亿</div>
+        </div>
+        <div class="metric">
+          <div class="label">PE</div>
+          <div class="value" style="font-size:1.2em;color:var(--orange)">49.3</div>
+        </div>
+        <div class="metric">
+          <div class="label">净利润增速</div>
+          <div class="value" style="font-size:1.2em;color:var(--green)">96.4%</div>
+        </div>
+      </div>
+      <div class="grid-3" style="margin-bottom:16px">
+        <div class="metric">
+          <div class="label">ROE</div>
+          <div class="value" style="font-size:1.1em;color:var(--green)">23.9%</div>
+          <div class="hint">极优质</div>
+        </div>
+        <div class="metric">
+          <div class="label">毛利率</div>
+          <div class="value" style="font-size:1.1em">14.8%</div>
+        </div>
+        <div class="metric">
+          <div class="label">负债率</div>
+          <div class="value" style="font-size:1.1em">69.9%</div>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="metric">
+          <div class="label">V型反弹幅度</div>
+          <div class="value" style="font-size:1.1em;color:var(--purple)">51.5%</div>
+        </div>
+        <div class="metric">
+          <div class="label">近20日回撤</div>
+          <div class="value" style="font-size:1.1em;color:var(--green)">0.0%</div>
+        </div>
+        <div class="metric">
+          <div class="label">当前价格</div>
+          <div class="value" style="font-size:1.1em">891.00</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="signal-detail">
+    <strong style="color:var(--green)">📡 入场信号明细：</strong>右侧V型底部确认 + <strong>8连阳无阴线</strong> + 量价齐升 + 单日涨幅10.0%启动信号<br>
+    <strong style="color:var(--purple)">🔍 V型形态验证清单：</strong>
+  </div>
+  <ul class="checklist" style="margin-left:16px;margin-top:8px">
+    <li><span class="ok">✅</span> 右侧V型底部确认</li>
+    <li><span class="ok">✅</span> <strong>8连阳无阴线</strong>（极度强势，远超3连阳标准）</li>
+    <li><span class="ok">✅</span> 量价齐升</li>
+    <li><span class="ok">✅</span> 单日涨幅10.0%启动信号</li>
+    <li><span class="ok">✅</span> V型反弹幅度51.5%（深度V型反转）</li>
+    <li><span class="ok">✅</span> 入场信号90分，全场最高</li>
+  </ul>
+  <div class="signal-detail" style="border-left: 3px solid var(--orange)">
+    <strong style="color:var(--orange)">⚠ 观察建议：</strong>
+    股价891元价格较高，PE=49.3偏贵，V型反弹已达51.5%短期涨幅较大追高风险高。适合<strong>观察半个月</strong>验证V型启动后能否持续走强，确认后再考虑介入时机。
+  </div>
+</div>
+
+<!-- ==================== 确定性排名 Top 10 ==================== -->
+<div class="card">
+  <div class="card-header"><span class="card-title">📋 全市场确定性排名 Top 10</span></div>
+  <table>
+    <thead>
+      <tr>
+        <th>排名</th><th>代码</th><th>名称</th><th>行业</th>
+        <th>确定性</th><th>趋势</th><th>综合</th><th>入场</th>
+        <th>离场风险</th><th>市值(亿)</th><th>PE</th><th>增速%</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="rank-high">
+        <td><span class="tag tag-gold">🥇1</span></td>
+        <td>000100</td><td><strong>TCL科技</strong></td><td>元器件</td>
+        <td style="color:var(--gold);font-weight:700">64.9</td>
+        <td>83.5%</td><td>77.0(B)</td><td><span class="tag tag-green">70</span></td>
+        <td style="color:var(--green)">22.7%</td><td>1,110.8</td><td>21.9</td><td style="color:var(--green)">188.8</td>
+      </tr>
+      <tr class="rank-high">
+        <td><span class="tag tag-purple">🥈2</span></td>
+        <td>001309</td><td><strong>德明利</strong></td><td>半导体</td>
+        <td style="color:var(--gold);font-weight:700">63.9</td>
+        <td>79.5%</td><td>61.3(C)</td><td><span class="tag tag-green">90</span></td>
+        <td style="color:var(--green)">21.8%</td><td>2,021.2</td><td>49.3</td><td style="color:var(--green)">96.4</td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-blue">🥉3</span></td>
+        <td>000021</td><td>深科技</td><td>元器件</td>
+        <td>58.1</td><td>79.5%</td><td>59.2(C)</td><td>70</td><td>30.1%</td><td>837.6</td><td>69.9</td><td>22.1</td>
+      </tr>
+      <tr>
+        <td>4</td><td>002049</td><td>紫光国微</td><td>半导体</td>
+        <td>57.8</td><td>77.5%</td><td>64.5(C)</td><td>60</td><td>23.7%</td><td>743.4</td><td>45.0</td><td>21.9</td>
+      </tr>
+      <tr>
+        <td>5</td><td>000062</td><td>深圳华强</td><td>元器件</td>
+        <td>56.9</td><td>84.3%</td><td>59.0(C)</td><td>60</td><td>34.1%</td><td>357.1</td><td>64.0</td><td style="color:var(--green)">117.4</td>
+      </tr>
+      <tr>
+        <td>6</td><td>001389</td><td>广合科技</td><td>元器件</td>
+        <td>56.8</td><td>77.5%</td><td>77.8(B)</td><td>45</td><td>29.1%</td><td>948.9</td><td>81.2</td><td>50.2</td>
+      </tr>
+      <tr>
+        <td>7</td><td>002415</td><td>海康威视</td><td>IT设备</td>
+        <td>56.0</td><td>77.5%</td><td>62.2(C)</td><td>60</td><td>31.9%</td><td>3,156.4</td><td>21.1</td><td>18.5</td>
+      </tr>
+      <tr>
+        <td>8</td><td>002916</td><td>深南电路</td><td>元器件</td>
+        <td>55.1</td><td>77.5%</td><td>68.0(B)</td><td>45</td><td>27.0%</td><td>3,099.3</td><td>85.3</td><td>74.5</td>
+      </tr>
+      <tr>
+        <td>9</td><td>300857</td><td>协创数据</td><td>IT设备</td>
+        <td>54.8</td><td>79.5%</td><td>73.2(B)</td><td>35</td><td>29.1%</td><td>1,673.5</td><td>95.9</td><td>68.3</td>
+      </tr>
+      <tr>
+        <td>10</td><td>002436</td><td>兴森科技</td><td>元器件</td>
+        <td>54.2</td><td>86.5%</td><td>60.5(C)</td><td>45</td><td style="color:var(--red)">39.5%</td><td>909.8</td><td style="color:var(--red)">630.4</td><td style="color:var(--green)">168.1</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== V型启动形态 Top 5 ==================== -->
+<div class="card">
+  <div class="card-header"><span class="card-title">🔍 V型启动形态候选 Top 5（入场≥40分 + V型底部确认）</span></div>
+  <table>
+    <thead>
+      <tr>
+        <th>排名</th><th>代码</th><th>名称</th><th>行业</th>
+        <th>入场</th><th>V反弹%</th><th>确定性</th><th>市值(亿)</th><th>PE</th><th>信号明细</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1</td><td>688766</td><td>普冉股份</td><td>半导体</td>
+        <td>55</td><td style="color:var(--purple);font-weight:700">102.2%</td><td>43.0</td><td>1,121.4</td><td>254.8</td>
+        <td><span class="tag tag-green">V型底部+量价齐升</span></td>
+      </tr>
+      <tr class="rank-high">
+        <td>2</td><td><strong>001309</strong></td><td><strong>德明利</strong></td><td>半导体</td>
+        <td style="color:var(--green);font-weight:700">90</td><td>51.5%</td><td style="color:var(--gold)">63.9</td><td>2,021.2</td><td>49.3</td>
+        <td><span class="tag tag-green">V型底部+8连阳+量价齐升+涨停</span></td>
+      </tr>
+      <tr>
+        <td>3</td><td>002409</td><td>雅克科技</td><td>半导体</td>
+        <td>60</td><td>71.4%</td><td>48.5</td><td>861.6</td><td>85.6</td>
+        <td><span class="tag tag-green">V型底部+量价齐升</span></td>
+      </tr>
+      <tr>
+        <td>4</td><td>000021</td><td>深科技</td><td>元器件</td>
+        <td>70</td><td>50.4%</td><td>58.1</td><td>837.6</td><td>69.9</td>
+        <td><span class="tag tag-green">V型底部+量价齐升+涨幅5.8%</span></td>
+      </tr>
+      <tr>
+        <td>5</td><td>002185</td><td>华天科技</td><td>半导体</td>
+        <td>70</td><td>39.5%</td><td>49.4</td><td>744.4</td><td>91.3</td>
+        <td><span class="tag tag-green">V型底部+量价齐升</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== 最终结论 ==================== -->
+<div class="conclusion-box">
+  <h3 style="color:var(--green);margin-bottom:16px">🎯 最终结论</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:20%">角色</th><th style="width:20%">标的</th><th>理由</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="tag tag-green">逢低买入验证</span></td>
+        <td><strong style="font-size:1.1em">TCL科技<br>(000100)</strong></td>
+        <td>
+          确定性64.9分全市场第1，PE仅21.9估值极低，B级综合价值，强势趋势83.5%，离场风险仅22.7%安全系数极高，净利增速188.8%爆发力强。面板龙头千亿市值流动性好，适合验证趋势获利法可行性。
+        </td>
+      </tr>
+      <tr>
+        <td><span class="tag tag-purple">V型启动观察</span></td>
+        <td><strong style="font-size:1.1em">德明利<br>(001309)</strong></td>
+        <td>
+          入场信号90分全场最高，8连阳无阴线+量价齐升+V型反弹51.5%+确定性第2名（63.9分），ROE 23.9%极优质。V型形态极度标准适合观察验证。短期涨幅较大建议观察半月确认持续性后再考虑入场。
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- 免责声明 -->
+<div class="disclaimer">
+  ⚠️ 免责声明：以上分析基于《趋势获利法》理论模型和 Tushare Pro 真实行情数据（2026年6月25日），所有结论仅供学习验证参考，<strong>不构成任何投资建议</strong>。股市有风险，投资需谨慎。请结合自身风险承受能力和独立判断做出决策。
+</div>
+
+</body>
+</html>
